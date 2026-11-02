@@ -1,0 +1,118 @@
+{
+  "experiment": "e4_ai_native",
+  "completed_at": "2026-11-03 00:23:14",
+  "training_time_minutes": 21.57,
+  "best_val_macro_f1": 0.9302,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.30515046724833256,
+      "val_metrics": {
+        "accuracy": 0.961,
+        "precision": 0.7206,
+        "recall": 0.8376,
+        "f1_score": 0.7747,
+        "macro_f1": 0.8767,
+        "weighted_f1": 0.9623,
+        "false_negative_rate": 0.1624,
+        "false_positive_rate": 0.0283,
+        "roc_auc": 0.9854,
+        "confusion_matrix": {
+          "tn": 1307,
+          "fp": 38,
+          "fn": 19,
+          "tp": 98
+        },
+        "sample_counts": {
+          "total": 1462,
+          "actual_vulnerable (1)": 117,
+          "actual_safe (0)": 1345,
+          "predicted_vulnerable (1)": 136,
+          "predicted_safe (0)": 1326
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.13871988447751346,
+      "val_metrics": {
+        "accuracy": 0.9788,
+        "precision": 0.9388,
+        "recall": 0.7863,
+        "f1_score": 0.8558,
+        "macro_f1": 0.9222,
+        "weighted_f1": 0.9779,
+        "false_negative_rate": 0.2137,
+        "false_positive_rate": 0.0045,
+        "roc_auc": 0.9887,
+        "confusion_matrix": {
+          "tn": 1339,
+          "fp": 6,
+          "fn": 25,
+          "tp": 92
+        },
+        "sample_counts": {
+          "total": 1462,
+          "actual_vulnerable (1)": 117,
+          "actual_safe (0)": 1345,
+          "predicted_vulnerable (1)": 98,
+          "predicted_safe (0)": 1364
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.08839928833974936,
+      "val_metrics": {
+        "accuracy": 0.9802,
+        "precision": 0.9074,
+        "recall": 0.8376,
+        "f1_score": 0.8711,
+        "macro_f1": 0.9302,
+        "weighted_f1": 0.9798,
+        "false_negative_rate": 0.1624,
+        "false_positive_rate": 0.0074,
+        "roc_auc": 0.9899,
+        "confusion_matrix": {
+          "tn": 1335,
+          "fp": 10,
+          "fn": 19,
+          "tp": 98
+        },
+        "sample_counts": {
+          "total": 1462,
+          "actual_vulnerable (1)": 117,
+          "actual_safe (0)": 1345,
+          "predicted_vulnerable (1)": 108,
+          "predicted_safe (0)": 1354
+        }
+      }
+    }
+  ],
+  "test_results": {
+    "llmvul_holdout": {
+      "accuracy": 0.9595,
+      "precision": 0.794,
+      "recall": 0.7308,
+      "f1_score": 0.7611,
+      "macro_f1": 0.8695,
+      "weighted_f1": 0.9587,
+      "false_negative_rate": 0.2692,
+      "false_positive_rate": 0.0184,
+      "roc_auc": 0.9574,
+      "confusion_matrix": {
+        "tn": 3687,
+        "fp": 69,
+        "fn": 98,
+        "tp": 266
+      },
+      "sample_counts": {
+        "total": 4120,
+        "actual_vulnerable (1)": 364,
+        "actual_safe (0)": 3756,
+        "predicted_vulnerable (1)": 335,
+        "predicted_safe (0)": 3785
+      }
+    }
+  }
+}
