@@ -185,9 +185,13 @@ Fine-tuning was executed on a Google Colab Tesla T4 GPU (16 GB VRAM) using Autom
 \midrule
 \textbf{Baseline 1} & TF-IDF + Logistic Regression & Devign Test ($2,732$) & 61.35\% & 57.23\% & 62.79\% & 61.30\% & 37.21\% & 0.6734 \\
 \textbf{Baseline 2} & TF-IDF + Linear SVM (Platt) & Devign Test ($2,732$) & 59.44\% & 56.93\% & 48.13\% & 58.48\% & 51.87\% & 0.6634 \\
-\textbf{E1 (In-Distribution)} & \textbf{Microsoft CodeBERT} & \textbf{Devign Test ($2,732$)} & \textbf{66.36\%} & \textbf{68.96\%} & \textbf{48.69\%} & \textbf{64.71\%} & \textbf{51.31\%} & \textbf{0.7301} \\
+\textbf{E1 (Human-Only)} & \textbf{Microsoft CodeBERT} & \textbf{Devign Test ($2,732$)} & \textbf{66.36\%} & \textbf{68.96\%} & \textbf{48.69\%} & \textbf{64.71\%} & \textbf{51.31\%} & \textbf{0.7301} \\
 \midrule
-\textbf{E2 (AI Transfer)} & \textbf{Microsoft CodeBERT} & \textbf{LLMVul Holdout ($4,120$)} & \textbf{8.93\%} & \textbf{8.84\%} & \textbf{100.0\%} & \textbf{8.23\%} & \textbf{0.00\%} & \textbf{0.6888} \\
+\textbf{E2 (AI Zero-Shot)} & \textbf{Microsoft CodeBERT} & \textbf{LLMVul Holdout ($4,120$)} & \textbf{8.93\%} & \textbf{8.84\%} & \textbf{100.0\%} & \textbf{8.23\%} & \textbf{0.00\%} & \textbf{0.6888} \\
+\textbf{E3 (Joint Training)} & \textbf{Microsoft CodeBERT} & \textbf{LLMVul Holdout ($4,120$)} & \textbf{95.39\%} & \textbf{78.06\%} & \textbf{66.48\%} & \textbf{84.65\%} & \textbf{33.52\%} & \textbf{0.9499} \\
+\textbf{E3 (Joint Retention)} & \textbf{Microsoft CodeBERT} & \textbf{Devign Test ($2,732$)} & \textbf{54.94\%} & \textbf{50.56\%} & \textbf{86.85\%} & \textbf{51.97\%} & \textbf{13.15\%} & \textbf{0.6706} \\
+\textbf{E4 (AI-Native)} & \textbf{Microsoft CodeBERT} & \textbf{LLMVul Holdout ($4,120$)} & \textbf{95.95\%} & \textbf{79.40\%} & \textbf{73.08\%} & \textbf{86.95\%} & \textbf{26.92\%} & \textbf{0.9574} \\
+\midrule
 \textbf{Gold Standard} & Microsoft CodeBERT & Expert Consensus ($85$) & 97.65\% & 97.65\% & 100.0\% & 49.40\% & 0.00\% & 0.3675 \\
 \textbf{CVE Patch Transfer} & Microsoft CodeBERT & SeCodePLT Pairs ($2,480$) & 50.00\% & 50.00\% & 99.84\% & 33.48\% & 0.16\% & 0.4993 \\
 \bottomrule
@@ -204,6 +208,9 @@ Fine-tuning was executed on a Google Colab Tesla T4 GPU (16 GB VRAM) using Autom
 \midrule
 \textbf{E1 (Devign In-Dist, $N=2,732$)} & 1,202 & 275 & 644 & 611 \\
 \textbf{E2 (LLMVul AI Holdout, $N=4,120$)} & 4 & 3,752 & 0 & 364 \\
+\textbf{E3 (Joint on LLMVul, $N=4,120$)} & 3,688 & 68 & 122 & 242 \\
+\textbf{E3 (Joint on Devign, $N=2,732$)} & 411 & 1,066 & 165 & 1,090 \\
+\textbf{E4 (AI-Native Holdout, $N=4,120$)} & 3,687 & 69 & 98 & 266 \\
 \textbf{SeCodePLT (CVE Pairs, $N=2,480$)} & 2 & 1,238 & 2 & 1,238 \\
 \bottomrule
 \end{tabular}
@@ -212,22 +219,30 @@ Fine-tuning was executed on a Google Colab Tesla T4 GPU (16 GB VRAM) using Autom
 \subsection{RQ1: Human In-Distribution Performance (E1)}
 As detailed in Table~\ref{tab:main_results}, CodeBERT outperforms classical lexical baselines on human-authored source code:
 \begin{itemize}
-    \item \textbf{Discriminative Power:} CodeBERT attains \textbf{66.36\% Accuracy} and \textbf{64.71\% Macro F1}, exceeding Logistic Regression (61.30\% F1, $+3.41\%$) and Linear SVM (58.48\% F1, $+6.23\%$).
-    \item \textbf{ROC-AUC:} CodeBERT achieves \textbf{0.7301}, compared to 0.6734 for Logistic Regression and 0.6634 for Linear SVM ($+6.67\%$).
+    \item \textbf{Discriminative Power:} CodeBERT attains \textbf{66.36\% Accuracy} and \textbf{64.71\% Macro F1}, exceeding Logistic Regression (61.30\% F1, $+3.41\text{ pp}$) and Linear SVM (58.48\% F1, $+6.23\text{ pp}$).
+    \item \textbf{ROC-AUC:} CodeBERT achieves \textbf{0.7301}, compared to 0.6734 for Logistic Regression and 0.6634 for Linear SVM.
     \item \textbf{Precision and Noise Suppression:} CodeBERT yields a precision of \textbf{68.96\%} (275 false positives out of 1,477 non-vulnerable functions, Table~\ref{tab:cm_breakdown}), reflecting the capacity of multi-head self-attention to disambiguate benign buffer operations from unbounded copies.
 \end{itemize}
 
 \subsection{RQ2: Cross-Domain Generalization Collapse (E2)}
 When CodeBERT is deployed zero-shot on LLM-generated code across the strictly disjoint holdout set ($N=4,120$), we observe a catastrophic collapse in discriminative ability:
 \begin{equation}
-\Delta \text{Macro F1} = -56.48\% \quad (64.71\% \rightarrow 8.23\%)
+\Delta \text{Macro F1} = -56.48\text{ percentage points (pp)} \quad (64.71\% \rightarrow 8.23\%)
 \end{equation}
 \begin{equation}
-\Delta \text{Accuracy} = -57.43\% \quad (66.36\% \rightarrow 8.93\%)
+\Delta \text{Accuracy} = -57.43\text{ percentage points (pp)} \quad (66.36\% \rightarrow 8.93\%)
 \end{equation}
-As shown in Table~\ref{tab:cm_breakdown}, the model classified 3,752 out of 3,756 non-vulnerable AI functions as vulnerable, yielding only 4 true negatives. While Recall reaches 100\% (False Negative Rate = 0.0\%), this reflects a pathological loss of calibration: the model systematically flags AI-authored code as anomalous and vulnerable regardless of semantic safety. We attribute this to stylistic distribution shift: LLMs produce code with standardized naming, uniform indentation, and synthetic structure that human-trained sequence classifiers associate with aberrant code patterns.
+As shown in Table~\ref{tab:cm_breakdown}, the model classified 3,752 out of 3,756 non-vulnerable AI functions as vulnerable, yielding only 4 true negatives. While Recall reaches 100\% (False Negative Rate = 0.0\%), this reflects a pathological loss of calibration: the model systematically flags AI-authored code as anomalous and vulnerable regardless of semantic safety, producing a severe False Positive Rate ($\text{FPR} = \frac{3,752}{3,752 + 4} = 99.89\%$). We attribute this to stylistic distribution shift: LLMs produce code with standardized naming, uniform indentation, and synthetic structure that human-trained sequence classifiers associate with aberrant code patterns.
 
-\subsection{RQ3: Sensitivity to Surgical Security Patches (SeCodePLT)}
+\subsection{RQ3: Domain Adaptation Recovery: AI-Native (E4) vs. Joint Training (E3)}
+To determine whether cross-domain transfer collapse can be mitigated, we evaluated two distinct adaptation paradigms:
+\begin{enumerate}
+    \item \textbf{AI-Native Adaptation (E4):} Fine-tuning CodeBERT exclusively on 13,169 AI-assisted functions recovers Macro F1 to \textbf{86.95\%} ($\Delta = +78.72\text{ pp}$ over zero-shot transfer). False positives plummet from 3,752 to \textbf{69}, reducing FPR from $99.89\%$ to \textbf{1.84\%}, while achieving \textbf{79.40\% Precision}, \textbf{73.08\% Recall}, and \textbf{0.9574 ROC-AUC}.
+    \item \textbf{Joint Multi-Domain Training (E3):} Training on a combined corpus of 35,023 functions ($21,854\text{ Devign} + 13,169\text{ LLMVul}$) also successfully arrests the false positive explosion on AI code (FPR drops to \textbf{1.81\%}, Macro F1 reaches \textbf{84.65\%}, ROC-AUC \textbf{0.9499}). 
+\end{enumerate}
+\textit{Cross-Domain Gradient Interference:} Crucially, when evaluating the joint model on human code (Devign Test), performance drops from 64.71\% to \textbf{51.97\% Macro F1}, and FPR rises to \textbf{72.17\%} (Table~\ref{tab:main_results}). Because human and AI corpora exhibit conflicting prior class probabilities (50/50 vs. 92/8) and disparate syntactic idioms, monolithic joint training incurs gradient conflict. This empirical insight strongly motivates our architecture: rather than relying on a single compromise model, an intelligent system must estimate code provenance and adaptively route snippets to domain-specialized classifiers.
+
+\subsection{RQ4: Sensitivity to Surgical Security Patches (SeCodePLT)}
 On the SeCodePLT benchmark comprising 2,480 balanced samples (1,240 verified CVE-vulnerable C functions paired with their ground-truth commit patches):
 \begin{itemize}
     \item CodeBERT achieves exactly \textbf{50.00\% Accuracy} and an ROC-AUC of \textbf{0.4993}, performance that is statistically indistinguishable from a random coin toss.
