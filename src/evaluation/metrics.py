@@ -47,6 +47,8 @@ def compute_vulnerability_metrics(
     prec = float(precision_score(y_true, y_pred, pos_label=1, zero_division=0))
     rec = float(recall_score(y_true, y_pred, pos_label=1, zero_division=0))
     f1 = float(f1_score(y_true, y_pred, pos_label=1, zero_division=0))
+    macro_f1 = float(f1_score(y_true, y_pred, average="macro", zero_division=0))
+    weighted_f1 = float(f1_score(y_true, y_pred, average="weighted", zero_division=0))
 
     # False Negative Rate: FNR = FN / (FN + TP)
     actual_positives = tp + fn
@@ -71,6 +73,8 @@ def compute_vulnerability_metrics(
         "precision": round(prec, 4),
         "recall": round(rec, 4),
         "f1_score": round(f1, 4),
+        "macro_f1": round(macro_f1, 4),
+        "weighted_f1": round(weighted_f1, 4),
         "false_negative_rate": round(fnr, 4),
         "false_positive_rate": round(fpr, 4),
         "roc_auc": round(roc_auc, 4) if roc_auc is not None else None,
