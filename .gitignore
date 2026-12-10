@@ -115,3 +115,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Local Camera-Ready Manuscript Submissions (kept out of public GitHub to prevent Turnitin self-match)
+submissions/
